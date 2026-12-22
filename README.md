@@ -2,7 +2,8 @@
 
 ## ▶ Watch it in 22 seconds
 
-<!-- ⬇ DROP brag.mp4 ON THE NEXT LINE ⬇ -->
+
+https://github.com/user-attachments/assets/d2b73c08-8e9f-4580-af61-670af23745dc
 
 
 *Ask your PDFs a question and open the exact page behind the answer. For anyone who has to trust what a document tool says, or prove that a retrieval change helped. Sound on.*
