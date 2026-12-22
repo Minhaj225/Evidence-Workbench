@@ -21,6 +21,13 @@ playwright-report/
 coverage.json
 frontend/coverage/
 .playwright-mcp/
+graphify-out/
+.serena/
+docs/plan-analysis.md
 *.tsbuildinfo
 
 DEPLOYMENT.md
+
+# Generated launch video (uploaded to GitHub as an attachment, not committed)
+brag-output/
+brag-output-*/

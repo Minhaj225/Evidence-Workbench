@@ -1,9 +1,25 @@
 # Evidence Workbench
 
+## ▶ Watch it in 22 seconds
+
+<!-- ⬇ DROP brag.mp4 ON THE NEXT LINE ⬇ -->
+
+
+*Ask your PDFs a question and open the exact page behind the answer. For anyone who has to trust what a document tool says, or prove that a retrieval change helped. Sound on.*
+
+| Time | What you're seeing |
+| --- | --- |
+| 0:00 | "Your AI read the PDF. Which page?" over all 112 pages of the demo corpus |
+| 0:03 | One page flips into the Evidence Workbench logo |
+| 0:06 | A question, a cited answer, and the source drawer open at page 10 |
+| 0:13 | The same 30 questions under two retrieval strategies: evidence found for 17, then 27 |
+| 0:17 | The 3 questions the enhanced strategy still misses |
+| 0:19 | Where to get it |
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/download/releases/3.12/)
 [![Docker](https://img.shields.io/badge/Docker-OK-2496ED.svg)](https://www.docker.com/)
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](https://github.com/anthropic/evaluation-driven-rag/actions)
+[![Tests](https://github.com/Minhaj225/Evidence-Workbench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Minhaj225/Evidence-Workbench/actions/workflows/ci.yml)
 [![Code style](https://img.shields.io/badge/code%20style-ruff-ff69b4.svg)](https://github.com/astral-sh/ruff)
 
 An evaluation-driven document QA application. Upload text-bearing PDFs or UTF-8 text files, compare fixed-chunk retrieval with semantic chunking + reranking, inspect page citations, and run reproducible NIST benchmarks.
@@ -28,11 +44,13 @@ Open [http://localhost:8080](http://localhost:8080). On Documents, open **Demo c
 
 ```sh
 make setup              # Install dependencies
-make dev                # Start API and web dev server
+make dev                # Print the start commands
 ```
 
+`make dev` prints three commands. Run Qdrant first, then the API and the web server in separate terminals.
+
 - API: [http://127.0.0.1:8000](http://127.0.0.1:8000)
-- Web: [http://127.0.0.1:8080](http://127.0.0.1:8080)
+- Web: [http://127.0.0.1:5173](http://127.0.0.1:5173)
 
 ---
 
@@ -41,7 +59,7 @@ make dev                # Start API and web dev server
 | Script | Description |
 |---|---|
 | `make setup` | Install dependencies (uv sync + frontend CI) |
-| `make dev` | Start Qdrant, API, and web dev server |
+| `make dev` | Print the commands that start Qdrant, the API, and the web dev server |
 | `make corpus` | Download NIST corpus |
 | `make ingest-demo` | Ingest demo documents via API |
 | `make benchmark` | Run evaluation benchmark |
@@ -77,7 +95,7 @@ flowchart LR
 
 ## Configuration
 
-All application variables and defaults are in [` .env.example`](.env.example). See [configuration details](docs/configuration.md) for their purpose.
+All application variables and defaults are in [`.env.example`](.env.example). See [configuration details](docs/configuration.md) for their purpose.
 
 Set `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/apikey) in the server’s `.env`. With Docker, apply changes using `docker compose up -d --build --force-recreate api web`; restarting an existing container does not reload its environment. The default Gemini model currently supports free-tier text input/output. Quotas apply, and Google may use free-tier content to improve its products; see [Google pricing](https://ai.google.dev/gemini-api/docs/pricing).
 
@@ -104,7 +122,7 @@ Production run `d2905419-562e-4be8-b882-edf9342507a4`, started 2026-10-19.
 - Median retrieval latency: 61.5 ms (baseline) vs 2679.3 ms (enhanced)
 - Cross-encoder reranking accounts for most enhanced latency
 
-[Full report](artifacts/evaluations/d2905419-562e-4be8-b882-edf9342507a4/report.md) · [Run JSON](artifacts/evaluations/d2905419-562e-4be8-b882-edf9342507a4/run.json) · [Verification analysis](docs/verification.md). Artifacts are git-ignored; export with a release if sharing.
+See the [verification analysis](docs/verification.md) for method and failure cases. The full report and run JSON are written to `artifacts/evaluations/<run-id>/`, which is git-ignored; export them with a release if sharing.
 
 ---
 
